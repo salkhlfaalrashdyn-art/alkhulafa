@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسجد الخلفاء الراشدين | حي سيدي مقداد بن الأسود الكندي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --emerald-950: #0c1a12;
+            --emerald-900: #14291d;
+            --emerald-800: #1f3d2b;
+            --emerald-700: #2b543c;
+            --gold-500: #c59b4b;
+            --gold-400: #d9b468;
+            --gold-100: #f7f1e3;
+            --sand-50: #fcfbf9;
+            --sand-100: #f4f1ea;
+            --ink-900: #181a19;
+            --ink-600: #4a524d;
+            --white: #ffffff;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow-soft: 0 20px 40px -15px rgba(12, 26, 18, 0.08);
+            --shadow-card: 0 10px 30px -10px rgba(12, 26, 18, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: var(--sand-50);
+            color: var(--ink-900);
+            line-height: 1.75;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1240px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(197, 155, 75, 0.25);
+            border-radius: 100px;
+            padding: 10px 24px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 12px 32px rgba(12, 26, 18, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--emerald-900);
+        }
+
+        .nav-brand img {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--gold-500);
+            background: var(--white);
+        }
+
+        .nav-brand-info h1 {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .nav-brand-info span {
+            font-size: 0.75rem;
+            color: var(--ink-600);
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-900);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--emerald-900);
+            color: var(--white);
+        }
+
+        .nav-cta {
+            background: var(--gold-500) !important;
+            color: var(--emerald-950) !important;
+            font-weight: 700 !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-400) !important;
+            transform: translateY(-1px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--emerald-900);
+            cursor: pointer;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            background: radial-gradient(circle at 20% 20%, var(--emerald-800) 0%, var(--emerald-950) 100%);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            padding: 130px 5% 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(197, 155, 75, 0.12) 1px, transparent 1px);
+            background-size: 32px 32px;
+            opacity: 0.6;
+        }
+
+        .hero-container {
+            max-width: 1240px;
+            margin: auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(197, 155, 75, 0.15);
+            border: 1px solid rgba(197, 155, 75, 0.4);
+            color: var(--gold-400);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+            line-height: 1.2;
+            margin-bottom: 18px;
+            color: var(--white);
+        }
+
+        .hero-title span {
+            color: var(--gold-400);
+            display: block;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.82);
+            max-width: 580px;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gold-500);
+            color: var(--emerald-950);
+            box-shadow: 0 10px 25px rgba(197, 155, 75, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-400);
+            transform: translateY(-3px);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo-frame {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 28px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+            border: 4px solid var(--gold-500);
+            max-width: 360px;
+            width: 100%;
+            position: relative;
+            transform: rotate(-1.5deg);
+            transition: transform 0.4s ease;
+        }
+
+        .logo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .logo-frame img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            display: block;
+        }
+
+        .section {
+            padding: 90px 5%;
+            max-width: 1240px;
+            margin: auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 55px;
+        }
+
+        .section-tag {
+            color: var(--gold-500);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2rem, 3.5vw, 2.7rem);
+            color: var(--emerald-900);
+            margin-bottom: 14px;
+        }
+
+        .section-subtitle {
+            color: var(--ink-600);
+            font-size: 1rem;
+        }
+
+        .prayer-banner {
+            background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-800) 100%);
+            border-radius: var(--radius-lg);
+            padding: 45px;
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(197, 155, 75, 0.3);
+        }
+
+        .prayer-info {
+            max-width: 620px;
+        }
+
+        .prayer-info h3 {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--gold-400);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .prayer-info p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 1px solid #e2dfd7;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ink-600);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--emerald-900);
+            color: var(--white);
+            border-color: var(--emerald-900);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 24px;
+        }
+
+        .book-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 26px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .book-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -10px rgba(12, 26, 18, 0.12);
+            border-color: rgba(197, 155, 75, 0.4);
+        }
+
+        .book-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .book-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--gold-100);
+            color: var(--emerald-900);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .book-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--emerald-800);
+            background: var(--sand-100);
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+
+        .book-card h4 {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            color: var(--emerald-950);
+            margin-bottom: 8px;
+        }
+
+        .book-author {
+            font-size: 0.85rem;
+            color: var(--gold-500);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .book-card p {
+            font-size: 0.9rem;
+            color: var(--ink-600);
+            margin-bottom: 22px;
+        }
+
+        .book-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 11px;
+            background: var(--sand-100);
+            color: var(--emerald-900);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+
+        .book-link:hover {
+            background: var(--emerald-900);
+            color: var(--white);
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+
+        .bento-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .bento-main {
+            grid-column: span 7;
+            background: linear-gradient(to bottom left, var(--white), var(--sand-100));
+        }
+
+        .bento-side {
+            grid-column: span 5;
+        }
+
+        .bento-full {
+            grid-column: span 12;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: var(--gold-100);
+            border: 1px solid rgba(197, 155, 75, 0.3);
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .schedule-dot {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--emerald-900);
+            color: var(--gold-400);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .live-wrapper {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #dc2626;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+
+        .fb-container {
+            background: var(--sand-50);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            border: 1px solid #e5e2da;
+            min-height: 460px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .social-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .social-box {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            text-decoration: none;
+            color: var(--ink-900);
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .social-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-500);
+        }
+
+        .social-icon-wrap {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .ic-fb { background: #1877F2; }
+        .ic-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .ic-yt { background: #FF0000; }
+
+        footer {
+            background: var(--emerald-950);
+            color: rgba(255, 255, 255, 0.75);
+            padding: 50px 5% 30px;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 3px solid var(--gold-500);
+        }
+
+        .footer-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            color: var(--gold-400);
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 960px) {
+            .hero-container, .live-wrapper {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-desc { margin: 0 auto 30px; }
+            .hero-actions { justify-content: center; }
+            .bento-main, .bento-side { grid-column: span 12; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                right: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                border-radius: 20px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            }
+            .nav-links.open { display: flex; }
+            .mobile-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#home" class="nav-brand">
+            <img src="https://lh3.googleusercontent.com/d/1ycwRkMZ7s_AbBvpfLoYnZRiqdgvvwak5" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1ycwRkMZ7s_AbBvpfLoYnZRiqdgvvwak5&sz=w400';" alt="مسجد الخلفاء الراشدين">
+            <div class="nav-brand-info">
+                <h1>مسجد الخلفاء الراشدين</h1>
+                <span>حي سيدي مقداد بن الأسود الكندي</span>
+            </div>
+        </a>
+
+        <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="nav-links">
+            <li><a href="#home" class="active">الرئيسية</a></li>
+            <li><a href="#prayer">مواقيت الصلاة</a></li>
+            <li><a href="#library">المكتبة الشاملة</a></li>
+            <li><a href="#lessons">الدروس والحلقات</a></li>
+            <li><a href="#news">آخر الأخبار والبث</a></li>
+            <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
+        </ul>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div>
+                <div class="hero-badge">
+                    <i class="fas fa-mosque"></i> الموقع الرسمي للمسجد
+                </div>
+                <h2 class="hero-title">
+                    مسجد الخلفاء الراشدين
+                    <span>«بالعلمِ والأدبِ تُنالُ أعلى الرُّتَب»</span>
+                </h2>
+                <p class="hero-desc">
+                    صرحٌ إيمانيٌّ وعلميٌّ في حي سيدي مقداد بن الأسود الكندي رضي الله عنه؛ يُعنى بتحفيظ القرآن الكريم، ونشر العلم الشرعي المؤصّل، وبناء جيلٍ واعٍ متمسكٍ بقيمه وأخلاقه.
+                </p>
+                <div class="hero-actions">
+                    <a href="#library" class="btn btn-primary">
+                        <i class="fas fa-book-open"></i> استكشف المكتبة الشاملة
+                    </a>
+                    <a href="#news" class="btn btn-glass">
+                        <i class="fas fa-play-circle"></i> البث المباشر والأخبار
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="logo-frame">
+                    <img src="https://lh3.googleusercontent.com/d/1ycwRkMZ7s_AbBvpfLoYnZRiqdgvvwak5" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1ycwRkMZ7s_AbBvpfLoYnZRiqdgvvwak5&sz=w1000';" alt="شعار مسجد الخلفاء الراشدين">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="prayer" class="section" style="padding-bottom: 20px;">
+        <div class="prayer-banner">
+            <div class="prayer-info">
+                <h3><i class="far fa-clock"></i> مواقيت الصلاة والأذان</h3>
+                <p>لمتابعة أوقات الأذان والإقامة المحدّثة يومياً بدقة، يرجى الانتقال إلى صفحتنا الرسمية المعتمدة على منصة (مسجدك) التابعة لوزارة الأوقاف.</p>
+            </div>
+            <a href="https://tv.masjidak.mow.gov.sy/v2/5659/" target="_blank" class="btn btn-primary">
+                <span>افتح مواقيت الصلاة</span>
+                <i class="fas fa-arrow-up-left-from-square"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="library" class="section">
+        <div class="section-header">
+            <span class="section-tag">المراجع العلمية المعتمدة</span>
+            <h2 class="section-title">المكتبة الشاملة (PDF)</h2>
+            <p class="section-subtitle">مكتبة رقمية تضم أمهات الكتب الشرعية المعتمدة في دروس المسجد وحلقاته، متاحة للتحميل والقراءة المباشرة.</p>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterBooks('all', this)">جميع الكتب</button>
+            <button class="filter-btn" onclick="filterBooks('fiqh', this)">الفقه الحنفي</button>
+            <button class="filter-btn" onclick="filterBooks('hadith', this)">الحديث والآداب</button>
+            <button class="filter-btn" onclick="filterBooks('quran', this)">القرآن والعقيدة والسيرة</button>
+        </div>
+
+        <div class="books-grid" id="booksGrid"></div>
+    </section>
+
+    <section id="lessons" class="section">
+        <div class="section-header">
+            <span class="section-tag">الأنشطة التعليمية والتربوية</span>
+            <h2 class="section-title">الدروس والحلقات القرآنية</h2>
+            <p class="section-subtitle">برامج مستمرة طوال العام تجمع بين حفظ كتاب الله وتعلّم أحكام الدين والآداب الإسلامية.</p>
+        </div>
+
+        <div class="bento-grid">
+            <div class="bento-card bento-main">
+                <h3 style="font-family: 'Amiri', serif; font-size: 1.7rem; color: var(--emerald-900); margin-bottom: 16px;">
+                    <i class="fas fa-quran" style="color: var(--gold-500);"></i> الحلقات القرآنية والتربوية
+                </h3>
+                <div class="schedule-item">
+                    <div class="schedule-dot"><i class="fas fa-calendar-check"></i></div>
+                    <div>
+                        <h4 style="color: var(--emerald-950);">أيام انعقاد الحلقات</h4>
+                        <p style="font-size: 0.92rem; color: var(--ink-600);">تُقام الحلقات بانتظام أيام <strong>الأحد، الثلاثاء، والخميس</strong> من كل أسبوع بإشراف نخبة من المدرسين والمشرفين.</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-dot"><i class="fas fa-users"></i></div>
+                    <div>
+                        <h4 style="color: var(--emerald-950);">نظام المجموعات المتدرج</h4>
+                        <p style="font-size: 0.92rem; color: var(--ink-600);">توزيع الطلاب على حلقات تناسب أعمارهم ومستوياتهم في الحفظ والتجويد مع متابعة فردية لكل طالب.</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-dot"><i class="fas fa-award"></i></div>
+                    <div>
+                        <h4 style="color: var(--emerald-950);">التحفيز والتكريم الدوري</h4>
+                        <p style="font-size: 0.92rem; color: var(--ink-600);">نظام نقاط تحفيزي وجوائز دورية، بالإضافة إلى إصدارات «مجلة الخلفاء» لتوثيق إبداعات الطلاب.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card bento-side">
+                <h3 style="font-family: 'Amiri', serif; font-size: 1.7rem; color: var(--emerald-900); margin-bottom: 16px;">
+                    <i class="fas fa-chalkboard-user" style="color: var(--gold-500);"></i> الدروس العلمية العامة
+                </h3>
+                <div class="schedule-item">
+                    <div class="schedule-dot"><i class="fas fa-book"></i></div>
+                    <div>
+                        <h4>مجلس الفقه الحنفي</h4>
+                        <p style="font-size: 0.9rem; color: var(--ink-600);">شرح كتاب «مراقي الفلاح» في فقه العبادات.</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-dot"><i class="fas fa-feather-pointed"></i></div>
+                    <div>
+                        <h4>مجلس الحديث والرقائق</h4>
+                        <p style="font-size: 0.9rem; color: var(--ink-600);">قراءة وتعليق من كتاب «رياض الصالحين».</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-dot"><i class="fas fa-microphone-lines"></i></div>
+                    <div>
+                        <h4>خطبة الجمعة واللقاءات</h4>
+                        <p style="font-size: 0.9rem; color: var(--ink-600);">مواضيع تربوية واجتماعية تعالج واقع المجتمع.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card bento-full">
+                <div>
+                    <h4 style="font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--emerald-950);">صور الحلقات والتكريمات والأنشطة الطلابية</h4>
+                    <p style="color: var(--ink-600); font-size: 0.95rem;">نوثّق جميع فعاليات الحلقات والصور التذكارية أولاً بأول عبر منصاتنا الرسمية.</p>
+                </div>
+                <a href="https://www.instagram.com/al_khulafa_mosque?knvt=ZTB3dHI4Y2s1b2p0" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-instagram"></i> شاهد ألبوم الصور على إنستغرام
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="section">
+        <div class="live-wrapper">
+            <div>
+                <div class="live-indicator">
+                    <span class="pulse-dot"></span> بث وتحديث مباشر من فيسبوك
+                </div>
+                <h2 class="section-title" style="text-align: right; margin-bottom: 16px;">آخر الأخبار والدروس المباشرة</h2>
+                <p style="color: var(--ink-600); margin-bottom: 20px;">
+                    هذه النافذة مرتبطة مباشرة بصفحة <strong>مسجد الخلفاء الراشدين</strong> على فيسبوك. أي درس أو إعلان جديد يُنشر على الصفحة يظهر هنا تلقائياً، وعند بدء البث المباشر للخطب أو الدروس يمكنك مشاهدته مباشرة من هذه الصفحة.
+                </p>
+                <a href="https://www.facebook.com/share/1FMZhgF5UL/" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-facebook-f"></i> متابعة الصفحة على فيسبوك
+                </a>
+            </div>
+
+            <div class="fb-container">
+                <div id="fb-root"></div>
+                <script async defer crossorigin="anonymous" src="https://connect.facebook.net/ar_AR/sdk.js#xfbml=1&version=v19.0"></script>
+                <div class="fb-page" 
+                     data-href="https://www.facebook.com/share/1FMZhgF5UL/" 
+                     data-tabs="timeline,events" 
+                     data-width="480" 
+                     data-height="460" 
+                     data-small-header="false" 
+                     data-adapt-container-width="true" 
+                     data-hide-cover="false" 
+                     data-show-facepile="true">
+                     <blockquote cite="https://www.facebook.com/share/1FMZhgF5UL/" class="fb-xfbml-parse-ignore">
+                         <a href="https://www.facebook.com/share/1FMZhgF5UL/">مسجد الخلفاء الراشدين</a>
+                     </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="section-header">
+            <span class="section-tag">ابقَ على تواصل دائم</span>
+            <h2 class="section-title">زورونا على مواقع التواصل الاجتماعي</h2>
+            <p class="section-subtitle">تابعوا حساباتنا الرسمية للاطلاع على الدروس المرئية، الإعلانات اليومية، وأنشطة الحلقات.</p>
+        </div>
+
+        <div class="social-cards">
+            <a href="https://www.facebook.com/share/1FMZhgF5UL/" target="_blank" class="social-box">
+                <div class="social-icon-wrap ic-fb"><i class="fab fa-facebook-f"></i></div>
+                <div>
+                    <h4 style="font-size: 1.15rem; margin-bottom: 4px;">صفحة الفيسبوك</h4>
+                    <span style="font-size: 0.88rem; color: var(--ink-600);">الأخبار، الإعلانات، والبث المباشر</span>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/al_khulafa_mosque?knvt=ZTB3dHI4Y2s1b2p0" target="_blank" class="social-box">
+                <div class="social-icon-wrap ic-ig"><i class="fab fa-instagram"></i></div>
+                <div>
+                    <h4 style="font-size: 1.15rem; margin-bottom: 4px;">حساب الإنستغرام</h4>
+                    <span style="font-size: 0.88rem; color: var(--ink-600);">صور الحلقات والمقاطع التوعوية</span>
+                </div>
+            </a>
+
+            <a href="https://youtube.com/channel/UCNBWmYqPjql1Y4Qz1InJ7WA?si=zyYk0yTXcZ-8foRE" target="_blank" class="social-box">
+                <div class="social-icon-wrap ic-yt"><i class="fab fa-youtube"></i></div>
+                <div>
+                    <h4 style="font-size: 1.15rem; margin-bottom: 4px;">قناة اليوتيوب</h4>
+                    <span style="font-size: 0.88rem; color: var(--ink-600);">الدروس العلمية والخطب المسجلة</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-title">مسجد الخلفاء الراشدين</div>
+        <p>حي سيدي مقداد بن الأسود الكندي رضي الله عنه</p>
+        <p style="font-size: 0.85rem; margin-top: 15px; opacity: 0.6;">جميع الحقوق محفوظة &copy; 2026</p>
+    </footer>
+
+    <script src="books.js"></script>
+    <script>
+        let currentCategory = 'all';
+
+        function renderBooks() {
+            const grid = document.getElementById('booksGrid');
+            const list = typeof MOSQUE_BOOKS !== 'undefined' ? MOSQUE_BOOKS : [];
+            const filtered = currentCategory === 'all'
+                ? list
+                : list.filter(book => book.category === currentCategory);
+
+            grid.innerHTML = filtered.map(book => `
+                <div class="book-card">
+                    <div>
+                        <div class="book-top">
+                            <div class="book-icon"><i class="fas ${book.icon || 'fa-book'}"></i></div>
+                            <span class="book-tag">${book.categoryLabel}</span>
+                        </div>
+                        <h4>${book.title}</h4>
+                        <span class="book-author">${book.author}</span>
+                        <p>${book.description}</p>
+                    </div>
+                    <a href="${book.pdfUrl}" target="_blank" class="book-link">
+                        <i class="fas fa-file-pdf"></i> تحميل الكتاب PDF
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        function filterBooks(category, btn) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderBooks();
+        }
+
+        renderBooks();
+    </script>
+</body>
+</html>
