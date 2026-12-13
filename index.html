@@ -968,4 +968,38 @@
             });
 
             if (filtered.length === 0) {
-                container.innerHTML = `<p style="color:var(--text-muted);">لا يوجد كتاب مطابق في القائمة المختصرة — يمكنك الضغط على زر البحث
+                container.innerHTML = `<p style="color:var(--text-muted);">لا يوجد كتاب مطابق في القائمة المختصرة — يمكنك الضغط على زر البحث في المكتبة الشاملة بالأسفل.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(book => `
+                <article class="book-card">
+                    <div>
+                        <h3>${book.title}</h3>
+                        <div class="book-author">${book.author} • ${book.category}</div>
+                        <p class="book-desc" style="margin-top:8px;">${book.summary}</p>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <div class="book-src">المصدر: ${book.source}</div>
+                        <div class="book-actions">
+                            <a href="${book.pdfUrl}" target="_blank" class="btn-download">
+                                <i class="fas fa-book-open"></i> قراءة وتحميل الكتاب
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function searchExternalLibrary() {
+            const q = (document.getElementById('bookSearchInput').value || '').trim();
+            const url = q
+                ? `https://shamela.ws/search?q=${encodeURIComponent(q)}`
+                : `https://shamela.ws/`;
+            window.open(url, '_blank');
+        }
+
+        renderBooks();
+    </script>
+</body>
+</html>
