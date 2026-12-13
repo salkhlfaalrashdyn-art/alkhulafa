@@ -34,7 +34,6 @@
             line-height: 1.75;
         }
 
-        /* شاشة الدخول بعبارة مسجد الخلفاء الراشدين */
         #introGate {
             position: fixed;
             inset: 0;
@@ -65,7 +64,6 @@
             padding-bottom: 14px;
         }
 
-        /* الشريط العلوي: الشعار والأقسام */
         .top-bar {
             background: var(--surface);
             border-bottom: 1px solid var(--line);
@@ -138,7 +136,6 @@
             color: #ffffff;
         }
 
-        /* الحاوية الرئيسية */
         .container {
             max-width: 1120px;
             margin: 0 auto;
@@ -153,93 +150,172 @@
             display: block;
         }
 
-        /* الصفحة الرئيسية */
         .welcome-box {
             background: var(--surface);
             border: 1px solid var(--line);
             border-right: 4px solid var(--gold);
             border-radius: 12px;
-            padding: 24px 28px;
-            margin-bottom: 28px;
+            padding: 22px 26px;
+            margin-bottom: 24px;
         }
 
         .welcome-box p {
-            font-size: 1.12rem;
+            font-size: 1.1rem;
             font-weight: 500;
             color: var(--deep-green);
         }
 
-        .media-stage {
-            background: var(--deep-green);
+        .player-shell {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 560px;
+            background: #090d0b;
             border-radius: 14px;
             overflow: hidden;
-            border: 1px solid rgba(184, 146, 70, 0.35);
-            color: #ffffff;
+            border: 2px solid var(--deep-green);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
         }
 
-        .stage-top {
-            padding: 14px 22px;
-            background: rgba(0, 0, 0, 0.22);
+        .player-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .player-top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+            z-index: 4;
+            pointer-events: none;
         }
 
-        .live-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 4px 12px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.12);
-            color: #e3c27d;
-        }
-
-        .live-badge.is-live {
-            background: #b91c1c;
+        .player-caption {
+            background: rgba(18, 38, 28, 0.88);
             color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: 1px solid rgba(184, 146, 70, 0.4);
+            max-width: 75%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .stage-body {
-            padding: 28px;
-            min-height: 300px;
+        .side-controls {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 20px;
+            gap: 10px;
+            z-index: 5;
         }
 
-        .slide-platform {
-            font-size: 0.85rem;
-            color: #e3c27d;
-            font-weight: 600;
-            margin-bottom: 6px;
+        .ctrl-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(15, 18, 17, 0.75);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background 0.2s ease;
         }
 
-        .slide-title {
-            font-family: 'Amiri', serif;
-            font-size: 1.9rem;
-            margin-bottom: 10px;
+        .ctrl-circle:hover {
+            background: rgba(184, 146, 70, 0.92);
+            color: #12261c;
         }
 
-        .slide-desc {
-            color: rgba(255, 255, 255, 0.85);
-            max-width: 720px;
-            font-size: 1rem;
+        .arrow-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(15, 18, 17, 0.72);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.05rem;
+            z-index: 5;
+            transition: background 0.2s ease;
         }
 
-        .stage-controls {
+        .arrow-btn:hover {
+            background: rgba(255, 255, 255, 0.92);
+            color: #12261c;
+        }
+
+        .arrow-next {
+            left: 14px;
+        }
+
+        .arrow-prev {
+            right: 66px;
+        }
+
+        .live-tag {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            background: #e11d48;
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            display: none;
+            align-items: center;
+            gap: 7px;
+            z-index: 5;
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.45);
+        }
+
+        .live-tag.active {
+            display: inline-flex;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffffff;
+        }
+
+        .player-footer-bar {
+            margin-top: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
-            padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .sync-note {
+            font-size: 0.86rem;
+            color: var(--muted);
         }
 
         .btn-gold {
@@ -257,18 +333,6 @@
             cursor: pointer;
         }
 
-        .btn-outline-light {
-            background: transparent;
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 8px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 0.88rem;
-        }
-
-        /* قسم مواقيت الصلاة */
         .panel {
             background: var(--surface);
             border: 1px solid var(--line);
@@ -288,7 +352,6 @@
             margin-bottom: 22px;
         }
 
-        /* المكتبة الشاملة والبحث */
         .search-row {
             display: flex;
             gap: 12px;
@@ -371,7 +434,6 @@
             font-size: 0.9rem;
         }
 
-        /* قسم تواصل معنا */
         .social-list {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -400,12 +462,10 @@
 </head>
 <body>
 
-    <!-- عبارة الافتتاح -->
     <div id="introGate">
         <div class="intro-phrase">مسجد الخلفاء الراشدين</div>
     </div>
 
-    <!-- الشعار والأقسام في الأعلى -->
     <header class="top-bar">
         <div class="top-inner">
             <div class="logo-area" onclick="openTab('home')">
@@ -426,44 +486,47 @@
 
     <main class="container">
 
-        <!-- الصفحة الرئيسية -->
         <section id="view-home" class="view active">
             <div class="welcome-box">
                 <p>أهلاً وسهلاً بكم في منصة الخلفاء الراشدين لتلبي احتياجاتكم وتغطي جميع استفساراتكم إن شاء الله تعالى</p>
             </div>
 
-            <!-- شاشة عرض تتنقل بين الفيديوهات وتعرض البث المباشر فوراً -->
-            <div class="media-stage">
-                <div class="stage-top">
-                    <span id="liveStatus" class="live-badge">
-                        <i class="fas fa-film"></i> عرض مرئي من منصات المسجد
-                    </span>
-                    <button class="btn-outline-light" onclick="toggleLiveSimulation()">
-                        معاينة حالة البث المباشر
+            <div class="player-shell" id="playerShell">
+                <div class="player-top-bar">
+                    <span class="player-caption" id="playerCaption">جاري جلب فيديوهات القناة تلقائياً...</span>
+                </div>
+
+                <div id="mediaViewport" style="width:100%; height:100%;"></div>
+
+                <div class="side-controls">
+                    <button class="ctrl-circle" id="muteBtn" title="صوت / كتم" onclick="toggleMute()">
+                        <i class="fas fa-volume-xmark"></i>
+                    </button>
+                    <button class="ctrl-circle" title="ملء الشاشة" onclick="toggleFullscreen()">
+                        <i class="fas fa-up-right-and-down-left-from-center"></i>
                     </button>
                 </div>
 
-                <div class="stage-body">
-                    <div>
-                        <div id="slidePlatform" class="slide-platform"></div>
-                        <h2 id="slideTitle" class="slide-title"></h2>
-                        <p id="slideDesc" class="slide-desc"></p>
-                    </div>
+                <button class="arrow-btn arrow-prev" title="السابق" onclick="prevVideo()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="arrow-btn arrow-next" title="التالي" onclick="nextVideo()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
 
-                    <div class="stage-controls">
-                        <div style="display:flex; gap:8px;">
-                            <button class="btn-outline-light" onclick="prevSlide()"><i class="fas fa-chevron-right"></i> السابق</button>
-                            <button class="btn-outline-light" onclick="nextSlide()">التالي <i class="fas fa-chevron-left"></i></button>
-                        </div>
-                        <a id="slideLink" href="#" target="_blank" class="btn-gold">
-                            مشاهدة على المنصة <i class="fas fa-arrow-up-left-from-square"></i>
-                        </a>
-                    </div>
+                <div class="live-tag" id="liveTag">
+                    <span class="live-dot"></span> LIVE
                 </div>
+            </div>
+
+            <div class="player-footer-bar">
+                <span class="sync-note" id="syncStatus">مزامنة تلقائية مع قناة المسجد على يوتيوب (UCNBWmYqPjql1Y4Qz1InJ7WA)</span>
+                <a id="channelLink" href="https://youtube.com/channel/UCNBWmYqPjql1Y4Qz1InJ7WA?si=zyYk0yTXcZ-8foRE" target="_blank" class="btn-gold">
+                    فتح قناة يوتيوب <i class="fas fa-arrow-up-left-from-square"></i>
+                </a>
             </div>
         </section>
 
-        <!-- قسم مواقيت الصلاة -->
         <section id="view-prayer" class="view">
             <div class="panel">
                 <h2>مواقيت الصلاة</h2>
@@ -474,7 +537,6 @@
             </div>
         </section>
 
-        <!-- قسم المكتبة الشاملة مع البحث -->
         <section id="view-library" class="view">
             <div class="search-row">
                 <input id="bookSearch" type="search" class="search-input" placeholder="ابحث عن اسم كتاب، مؤلف، أو تصنيف..." oninput="renderBooks()">
@@ -482,7 +544,6 @@
             <div id="booksList" class="books-list"></div>
         </section>
 
-        <!-- قسم تواصل معنا -->
         <section id="view-contact" class="view">
             <div class="panel">
                 <h2>تواصل معنا</h2>
@@ -507,7 +568,9 @@
     </main>
 
     <script>
-        // الكتب المعتمدة في المكتبة الشاملة (تقدر تضيف أو تعدل مباشرة هنا)
+        const YOUTUBE_CHANNEL_ID = "UCNBWmYqPjql1Y4Qz1InJ7WA";
+        const LOGO_URL = "https://lh3.googleusercontent.com/d/1ycwRkMZ7s_AbBvpfLoYnZRiqdgvvwak5";
+
         const MOSQUE_BOOKS = [
             {
                 title: "رياض الصالحين",
@@ -575,12 +638,10 @@
             }
         ];
 
-        // إخفاء شاشة الافتتاح بعد عرض العبارة
         setTimeout(() => {
             document.getElementById('introGate').classList.add('hidden');
         }, 1600);
 
-        // التنقل بين الأقسام
         function openTab(tabName) {
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.tab === tabName);
@@ -591,92 +652,113 @@
             document.getElementById('view-' + tabName).classList.add('active');
         }
 
-        // شاشة عرض الفيديوهات والبث المباشر
-        const platformVideos = [
-            {
-                platform: "يوتيوب — مسجد الخلفاء الراشدين",
-                title: "دروس ومقاطع مرئية مسجلة",
-                desc: "مقاطع الدروس والمحاضرات المنشورة على قناة المسجد الرسمية في يوتيوب.",
-                url: "https://youtube.com/channel/UCNBWmYqPjql1Y4Qz1InJ7WA?si=zyYk0yTXcZ-8foRE"
-            },
-            {
-                platform: "فيسبوك — مسجد الخلفاء الراشدين",
-                title: "تغطيات ومشاركات الصفحة الرسمية",
-                desc: "آخر المقاطع والمنشورات المعروضة على صفحة المسجد في فيسبوك.",
-                url: "https://www.facebook.com/share/1FMZhgF5UL/"
-            },
-            {
-                platform: "إنستغرام — مسجد الخلفاء الراشدين",
-                title: "مقاطع قصيرة من أنشطة المسجد",
-                desc: "مقاطع قصيرة وتنويهات منشورة على حساب المسجد في إنستغرام.",
-                url: "https://www.instagram.com/al_khulafa_mosque?knvt=ZTB3dHI4Y2s1b2p0"
+        let videosQueue = [];
+        let currentIdx = 0;
+        let isMuted = true;
+
+        function buildEmbedUrl(videoId) {
+            return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=${isMuted ? 1 : 0}&rel=0&playsinline=1`;
+        }
+
+        function renderCurrentVideo() {
+            const viewport = document.getElementById('mediaViewport');
+            const caption = document.getElementById('playerCaption');
+            const liveTag = document.getElementById('liveTag');
+            const channelLink = document.getElementById('channelLink');
+
+            if (!videosQueue.length) {
+                liveTag.classList.remove('active');
+                caption.textContent = "قناة مسجد الخلفاء الراشدين";
+                viewport.innerHTML = `
+                    <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; background: radial-gradient(circle, #1c3b2b 0%, #0d1c14 100%); text-align:center;">
+                        <img src="${LOGO_URL}" style="max-height:200px; border-radius:12px; background:#fff; padding:8px;" alt="شعار المسجد">
+                        <div style="color:#e3c27d; font-size:0.95rem;">يتم عرض مقاطع القناة تلقائياً عند توفر فيديوهات منشورة عليها</div>
+                    </div>
+                `;
+                return;
             }
-        ];
 
-        const liveBroadcast = {
-            platform: "بث مباشر الآن — صفحة فيسبوك الرسمية",
-            title: "البث المباشر جارٍ الآن",
-            desc: "يتم عرض البث المباشر فور انطلاقه على صفحة المسجد. يمكنك متابعته مباشرة من الرابط التالي.",
-            url: "https://www.facebook.com/share/1FMZhgF5UL/"
-        };
+            const item = videosQueue[currentIdx];
+            caption.textContent = item.title;
+            liveTag.classList.toggle('active', Boolean(item.isLive));
+            channelLink.href = item.url;
+            viewport.innerHTML = `<iframe class="player-iframe" src="${buildEmbedUrl(item.videoId)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+        }
 
-        let isLiveNow = false;
-        let slideIndex = 0;
+        async function syncYouTubeChannelAutomatically() {
+            const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
+            const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`;
+            const syncNote = document.getElementById('syncStatus');
 
-        function updateStage() {
-            const badge = document.getElementById('liveStatus');
-            const platformEl = document.getElementById('slidePlatform');
-            const titleEl = document.getElementById('slideTitle');
-            const descEl = document.getElementById('slideDesc');
-            const linkEl = document.getElementById('slideLink');
+            try {
+                const res = await fetch(proxyUrl);
+                if (!res.ok) throw new Error('Feed fetch failed');
+                const xmlText = await res.text();
+                const parser = new DOMParser();
+                const xml = parser.parseFromString(xmlText, 'text/xml');
+                const entries = Array.from(xml.querySelectorAll('entry'));
 
-            if (isLiveNow) {
-                badge.className = 'live-badge is-live';
-                badge.innerHTML = '<i class="fas fa-circle"></i> بث مباشر الآن';
-                platformEl.textContent = liveBroadcast.platform;
-                titleEl.textContent = liveBroadcast.title;
-                descEl.textContent = liveBroadcast.desc;
-                linkEl.href = liveBroadcast.url;
-                linkEl.innerHTML = 'دخول البث المباشر <i class="fas fa-arrow-up-left-from-square"></i>';
+                const parsed = entries.map(entry => {
+                    const title = entry.querySelector('title')?.textContent?.trim() || 'مقطع من قناة المسجد';
+                    const videoId = entry.querySelector('yt\\:videoId, videoId')?.textContent?.trim();
+                    const link = entry.querySelector('link')?.getAttribute('href') || `https://www.youtube.com/channel/${YOUTUBE_CHANNEL_ID}`;
+                    const lowerTitle = title.toLowerCase();
+                    const isLive = lowerTitle.includes('بث مباشر') || lowerTitle.includes('live');
+                    return { videoId, title, url: link, isLive };
+                }).filter(v => Boolean(v.videoId));
+
+                if (parsed.length > 0) {
+                    // إذا كان هناك بث مباشر، يظهر أولاً تلقائياً
+                    parsed.sort((a, b) => (b.isLive ? 1 : 0) - (a.isLive ? 1 : 0));
+                    videosQueue = parsed;
+                    currentIdx = 0;
+                    syncNote.textContent = `تم جلب ${parsed.length} فيديو تلقائياً من قناة المسجد`;
+                    renderCurrentVideo();
+                    return;
+                }
+            } catch (e) {
+                // في حال تعذر جلب التغذية مباشرة
+            }
+
+            syncNote.textContent = "قناة مسجد الخلفاء الراشدين — التحديث تلقائي عند نشر الفيديوهات";
+            renderCurrentVideo();
+        }
+
+        function nextVideo() {
+            if (!videosQueue.length) return;
+            currentIdx = (currentIdx + 1) % videosQueue.length;
+            renderCurrentVideo();
+        }
+
+        function prevVideo() {
+            if (!videosQueue.length) return;
+            currentIdx = (currentIdx - 1 + videosQueue.length) % videosQueue.length;
+            renderCurrentVideo();
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const icon = document.querySelector('#muteBtn i');
+            icon.className = isMuted ? 'fas fa-volume-xmark' : 'fas fa-volume-high';
+            if (videosQueue.length) {
+                renderCurrentVideo();
+            }
+        }
+
+        function toggleFullscreen() {
+            const shell = document.getElementById('playerShell');
+            if (!document.fullscreenElement) {
+                shell.requestFullscreen?.().catch(() => {});
             } else {
-                const item = platformVideos[slideIndex];
-                badge.className = 'live-badge';
-                badge.innerHTML = '<i class="fas fa-film"></i> عرض مرئي من منصات المسجد';
-                platformEl.textContent = item.platform;
-                titleEl.textContent = item.title;
-                descEl.textContent = item.desc;
-                linkEl.href = item.url;
-                linkEl.innerHTML = 'مشاهدة على المنصة <i class="fas fa-arrow-up-left-from-square"></i>';
+                document.exitFullscreen?.().catch(() => {});
             }
         }
 
-        function nextSlide() {
-            isLiveNow = false;
-            slideIndex = (slideIndex + 1) % platformVideos.length;
-            updateStage();
-        }
+        renderCurrentVideo();
+        syncYouTubeChannelAutomatically();
+        // إعادة فحص القناة تلقائياً كل 5 دقائق أثناء فتح الموقع
+        setInterval(syncYouTubeChannelAutomatically, 5 * 60 * 1000);
 
-        function prevSlide() {
-            isLiveNow = false;
-            slideIndex = (slideIndex - 1 + platformVideos.length) % platformVideos.length;
-            updateStage();
-        }
-
-        function toggleLiveSimulation() {
-            isLiveNow = !isLiveNow;
-            updateStage();
-        }
-
-        setInterval(() => {
-            if (!isLiveNow) {
-                slideIndex = (slideIndex + 1) % platformVideos.length;
-                updateStage();
-            }
-        }, 6000);
-
-        updateStage();
-
-        // عرض والبحث في المكتبة الشاملة
         function renderBooks() {
             const query = (document.getElementById('bookSearch').value || '').trim().toLowerCase();
             const container = document.getElementById('booksList');
