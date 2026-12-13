@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مسجد الخلفاء الراشدين</title>
+    <title>مسجد الخلفاء الراشدين | منصة المسجد الرقمية</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --deep-green: #12261c;
-            --forest: #1c3b2b;
-            --gold: #b89246;
-            --gold-soft: #f5efe2;
-            --paper: #faf9f6;
-            --surface: #ffffff;
-            --text: #1b1e1c;
-            --muted: #58615c;
-            --line: #e6e2d8;
+            --emerald-dark: #153123;
+            --emerald-mid: #1f4431;
+            --gold: #c69c4e;
+            --gold-light: #e7c887;
+            --cream-bg: #f6f3ec;
+            --card-bg: #ffffff;
+            --tile-bg: #f2ede2;
+            --text-main: #18231d;
+            --text-muted: #5a665f;
+            --border-soft: #e4ded0;
         }
 
         * {
@@ -29,22 +30,24 @@
 
         body {
             font-family: 'IBM Plex Sans Arabic', sans-serif;
-            background-color: var(--paper);
-            color: var(--text);
-            line-height: 1.75;
+            background-color: var(--cream-bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding-bottom: 84px;
         }
 
+        /* شاشة الدخول */
         #introGate {
             position: fixed;
             inset: 0;
-            background: var(--deep-green);
+            background: var(--emerald-dark);
             color: #ffffff;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            z-index: 2000;
-            transition: opacity 0.7s ease, visibility 0.7s ease;
+            z-index: 3000;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
             text-align: center;
             padding: 20px;
         }
@@ -55,511 +58,714 @@
             pointer-events: none;
         }
 
-        .intro-phrase {
+        .intro-title {
             font-family: 'Amiri', serif;
-            font-size: clamp(2rem, 5vw, 3.4rem);
-            color: #e3c27d;
-            letter-spacing: 0.5px;
-            border-bottom: 1px solid rgba(227, 194, 125, 0.35);
-            padding-bottom: 14px;
+            font-size: clamp(2.1rem, 5vw, 3.3rem);
+            color: var(--gold-light);
+            border-bottom: 1px solid rgba(231, 200, 135, 0.35);
+            padding-bottom: 12px;
         }
 
-        .top-bar {
-            background: var(--surface);
-            border-bottom: 1px solid var(--line);
+        /* الهيدر العلوي */
+        .app-header {
+            background: var(--emerald-dark);
+            color: #ffffff;
+            padding: 14px 18px;
             position: sticky;
             top: 0;
-            z-index: 900;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
         }
 
-        .top-inner {
-            max-width: 1120px;
+        .header-inner {
+            max-width: 960px;
             margin: 0 auto;
-            padding: 14px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
+            gap: 12px;
         }
 
-        .logo-area {
+        .brand-wrap {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             cursor: pointer;
         }
 
-        .logo-area img {
-            width: 54px;
-            height: 54px;
-            object-fit: contain;
-            border-radius: 10px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            padding: 3px;
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #ffffff;
+            border: 2px solid var(--gold);
+            padding: 2px;
         }
 
-        .logo-name {
+        .brand-text h1 {
             font-family: 'Amiri', serif;
-            font-size: 1.45rem;
-            font-weight: 700;
-            color: var(--deep-green);
-        }
-
-        .tabs {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            background: transparent;
-            border: 1px solid transparent;
-            padding: 9px 18px;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--muted);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .tab-btn:hover {
-            color: var(--deep-green);
-            background: var(--gold-soft);
-        }
-
-        .tab-btn.active {
-            background: var(--deep-green);
+            font-size: 1.35rem;
+            line-height: 1.2;
             color: #ffffff;
         }
 
-        .container {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 36px 24px 70px;
+        .brand-text span {
+            font-size: 0.78rem;
+            color: var(--gold-light);
+            display: block;
         }
 
-        .view {
+        .menu-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            cursor: pointer;
+        }
+
+        /* القائمة الجانبية */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1500;
             display: none;
         }
 
-        .view.active {
+        .drawer-overlay.open {
             display: block;
         }
 
-        .welcome-box {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-right: 4px solid var(--gold);
-            border-radius: 12px;
-            padding: 22px 26px;
-            margin-bottom: 24px;
-        }
-
-        .welcome-box p {
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: var(--deep-green);
-        }
-
-        .player-shell {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            max-height: 560px;
-            background: #090d0b;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 2px solid var(--deep-green);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
-        }
-
-        .player-iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-
-        .player-top-bar {
-            position: absolute;
+        .drawer-panel {
+            position: fixed;
             top: 0;
             left: 0;
-            right: 0;
-            padding: 12px 16px;
+            width: 270px;
+            height: 100%;
+            background: var(--card-bg);
+            z-index: 1600;
+            padding: 24px 18px;
+            transform: translateX(-100%);
+            transition: transform 0.25s ease;
+            box-shadow: 6px 0 24px rgba(0, 0, 0, 0.18);
+        }
+
+        .drawer-panel.open {
+            transform: translateX(0);
+        }
+
+        .drawer-item {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
-            z-index: 4;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 14px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--text-main);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: right;
+            margin-bottom: 6px;
+        }
+
+        .drawer-item:hover {
+            background: var(--tile-bg);
+            color: var(--emerald-dark);
+        }
+
+        /* الحاوية */
+        .main-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 18px 16px 32px;
+        }
+
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* بطاقة الترحيب العلوية */
+        .hero-card {
+            background: linear-gradient(135deg, #173626 0%, #244b37 100%);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 28px 24px;
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(198, 156, 78, 0.4);
+            box-shadow: 0 12px 28px rgba(21, 49, 35, 0.14);
+        }
+
+        .hero-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(231, 200, 135, 0.12) 1px, transparent 1px);
+            background-size: 22px 22px;
             pointer-events: none;
         }
 
-        .player-caption {
-            background: rgba(18, 38, 28, 0.88);
-            color: #ffffff;
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            border: 1px solid rgba(184, 146, 70, 0.4);
-            max-width: 75%;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .side-controls {
-            position: absolute;
-            right: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 5;
-        }
-
-        .ctrl-circle {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(15, 18, 17, 0.75);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
+        .hero-sub {
+            color: var(--gold-light);
             font-size: 0.95rem;
-            transition: background 0.2s ease;
+            font-weight: 600;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
         }
 
-        .ctrl-circle:hover {
-            background: rgba(184, 146, 70, 0.92);
-            color: #12261c;
+        .hero-heading {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+            line-height: 1.25;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
         }
 
-        .arrow-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(15, 18, 17, 0.72);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 1.05rem;
-            z-index: 5;
-            transition: background 0.2s ease;
+        .hero-welcome-text {
+            font-size: 1.02rem;
+            color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 20px;
+            max-width: 640px;
+            position: relative;
+            z-index: 1;
         }
 
-        .arrow-btn:hover {
-            background: rgba(255, 255, 255, 0.92);
-            color: #12261c;
-        }
-
-        .arrow-next {
-            left: 14px;
-        }
-
-        .arrow-prev {
-            right: 66px;
-        }
-
-        .live-tag {
-            position: absolute;
-            bottom: 14px;
-            left: 14px;
-            background: #e11d48;
-            color: #ffffff;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            display: none;
-            align-items: center;
-            gap: 7px;
-            z-index: 5;
-            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.45);
-        }
-
-        .live-tag.active {
-            display: inline-flex;
-        }
-
-        .live-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #ffffff;
-        }
-
-        .player-footer-bar {
-            margin-top: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .sync-note {
-            font-size: 0.86rem;
-            color: var(--muted);
-        }
-
-        .btn-gold {
+        .hero-cta-btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             background: var(--gold);
-            color: var(--deep-green);
-            text-decoration: none;
-            padding: 10px 20px;
-            border-radius: 8px;
+            color: var(--emerald-dark);
+            padding: 11px 20px;
+            border-radius: 12px;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             border: none;
             cursor: pointer;
+            position: relative;
+            z-index: 1;
         }
 
-        .panel {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 32px;
+        /* البطاقات البيضاء المنسقة */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 20px 18px;
+            margin-bottom: 18px;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 6px 20px rgba(24, 35, 29, 0.04);
         }
 
-        .panel h2 {
-            font-family: 'Amiri', serif;
-            font-size: 1.9rem;
-            color: var(--deep-green);
-            margin-bottom: 12px;
-        }
-
-        .panel p {
-            color: var(--muted);
-            margin-bottom: 22px;
-        }
-
-        .search-row {
+        .card-head {
             display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: 'Amiri', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--emerald-dark);
+        }
+
+        .card-title i {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .card-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* شبكة مواقيت الصلاة القريبة */
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .prayer-tile {
+            background: var(--tile-bg);
+            border-radius: 14px;
+            padding: 12px 8px;
+            text-align: center;
+            border: 1px solid rgba(198, 156, 78, 0.25);
+        }
+
+        .prayer-tile.next-prayer {
+            background: var(--emerald-dark);
+            color: #ffffff;
+            border-color: var(--gold);
+        }
+
+        .prayer-tile i {
+            font-size: 1.15rem;
+            color: var(--gold);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .prayer-name {
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .prayer-time {
+            font-size: 0.98rem;
+            font-weight: 700;
+            direction: ltr;
+        }
+
+        .prayer-note {
+            margin-top: 12px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* نافذة فيسبوك للفيديوهات والبث المباشر */
+        .fb-stage-wrap {
+            background: var(--tile-bg);
+            border-radius: 14px;
+            padding: 10px;
+            border: 1px solid var(--border-soft);
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* خدمات المسجد الأربعة */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 12px;
-            margin-bottom: 24px;
+        }
+
+        .service-tile {
+            background: var(--tile-bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 16px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.96rem;
+            transition: all 0.2s ease;
+        }
+
+        .service-tile:hover {
+            border-color: var(--gold);
+            background: #ece5d5;
+        }
+
+        .service-tile i {
+            font-size: 1.35rem;
+            color: var(--emerald-dark);
+        }
+
+        /* المكتبة الشاملة */
+        .search-bar-wrap {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
             flex-wrap: wrap;
         }
 
-        .search-input {
+        .search-box {
             flex: 1;
-            min-width: 240px;
-            padding: 12px 16px;
-            border-radius: 10px;
-            border: 1px solid var(--line);
-            background: var(--surface);
-            font-family: inherit;
-            font-size: 0.98rem;
-            color: var(--text);
-        }
-
-        .search-input:focus {
-            outline: 2px solid var(--forest);
-            border-color: transparent;
-        }
-
-        .books-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 18px;
-        }
-
-        .book-item {
-            background: var(--surface);
-            border: 1px solid var(--line);
+            min-width: 220px;
+            padding: 12px 15px;
             border-radius: 12px;
-            padding: 20px;
+            border: 1px solid var(--border-soft);
+            background: var(--card-bg);
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .cat-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .cat-pill {
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-soft);
+            background: var(--card-bg);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .cat-pill.active {
+            background: var(--emerald-dark);
+            color: #ffffff;
+            border-color: var(--emerald-dark);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 14px;
+        }
+
+        .book-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px;
         }
 
-        .book-item h3 {
+        .book-card h3 {
             font-family: 'Amiri', serif;
-            font-size: 1.4rem;
-            color: var(--deep-green);
-            margin-bottom: 4px;
+            font-size: 1.35rem;
+            color: var(--emerald-dark);
         }
 
-        .book-meta {
-            font-size: 0.85rem;
-            color: var(--muted);
-            margin-bottom: 10px;
+        .book-author {
+            font-size: 0.83rem;
+            color: var(--gold);
+            font-weight: 700;
         }
 
-        .book-summary {
-            font-size: 0.93rem;
-            color: var(--text);
-            margin-bottom: 10px;
+        .book-desc {
+            font-size: 0.9rem;
+            color: var(--text-main);
         }
 
-        .book-source {
-            font-size: 0.82rem;
-            color: var(--forest);
-            background: var(--gold-soft);
-            padding: 6px 10px;
-            border-radius: 6px;
+        .book-src {
+            font-size: 0.8rem;
+            background: var(--tile-bg);
+            padding: 5px 10px;
+            border-radius: 7px;
+            color: var(--emerald-mid);
         }
 
-        .pdf-btn {
+        .book-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-download {
+            flex: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            text-decoration: none;
-            background: var(--deep-green);
+            gap: 6px;
+            background: var(--emerald-dark);
             color: #ffffff;
-            padding: 10px 16px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .social-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 18px;
-            margin-top: 18px;
-        }
-
-        .social-link-card {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 18px 20px;
-            background: var(--paper);
-            border: 1px solid var(--line);
-            border-radius: 12px;
             text-decoration: none;
-            color: var(--text);
+            padding: 9px 12px;
+            border-radius: 9px;
+            font-size: 0.86rem;
             font-weight: 600;
         }
 
-        .social-link-card i {
-            font-size: 1.5rem;
-            color: var(--deep-green);
+        /* الشريط السفلي الثابت */
+        .bottom-nav {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 940px;
+            background: var(--emerald-dark);
+            border-radius: 18px;
+            padding: 8px 10px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            z-index: 1200;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(198, 156, 78, 0.35);
+        }
+
+        .bottom-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.72);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 4px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .bottom-btn i {
+            font-size: 1.15rem;
+        }
+
+        .bottom-btn.active {
+            color: var(--gold-light);
+        }
+
+        .bottom-btn.active::after {
+            content: "";
+            width: 24px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 4px;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .prayer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
         }
     </style>
 </head>
 <body>
 
     <div id="introGate">
-        <div class="intro-phrase">مسجد الخلفاء الراشدين</div>
+        <div class="intro-title">مسجد الخلفاء الراشدين</div>
     </div>
 
-    <header class="top-bar">
-        <div class="top-inner">
-            <div class="logo-area" onclick="openTab('home')">
-                <img src="https://lh3.googleusercontent.com/d/1ycwRkMZ7s_AbBvpfLoYnZRiqdgvvwak5"
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand-wrap" onclick="switchView('home')">
+                <img class="brand-logo"
+                     src="https://lh3.googleusercontent.com/d/1ycwRkMZ7s_AbBvpfLoYnZRiqdgvvwak5"
                      onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1ycwRkMZ7s_AbBvpfLoYnZRiqdgvvwak5&sz=w400';"
                      alt="شعار مسجد الخلفاء الراشدين">
-                <span class="logo-name">مسجد الخلفاء الراشدين</span>
+                <div class="brand-text">
+                    <h1>مسجد الخلفاء الراشدين</h1>
+                    <span>منصة المسجد الرقمية</span>
+                </div>
             </div>
 
-            <nav class="tabs" aria-label="أقسام الموقع">
-                <button class="tab-btn active" data-tab="home" onclick="openTab('home')">الرئيسية</button>
-                <button class="tab-btn" data-tab="prayer" onclick="openTab('prayer')">مواقيت الصلاة</button>
-                <button class="tab-btn" data-tab="library" onclick="openTab('library')">المكتبة الشاملة</button>
-                <button class="tab-btn" data-tab="contact" onclick="openTab('contact')">تواصل معنا</button>
-            </nav>
+            <button class="menu-btn" aria-label="القائمة" onclick="toggleDrawer(true)">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </header>
 
-    <main class="container">
+    <!-- القائمة الجانبية -->
+    <div id="drawerOverlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
+    <aside id="drawerPanel" class="drawer-panel">
+        <div style="font-family:'Amiri',serif; font-size:1.35rem; color:var(--emerald-dark); margin-bottom:16px; border-bottom:1px solid var(--border-soft); padding-bottom:10px;">
+            أقسام المنصة
+        </div>
+        <button class="drawer-item" onclick="switchView('home'); toggleDrawer(false);"><i class="fas fa-house"></i> الرئيسية</button>
+        <button class="drawer-item" onclick="switchView('prayer'); toggleDrawer(false);"><i class="far fa-clock"></i> مواقيت الصلاة</button>
+        <button class="drawer-item" onclick="switchView('library'); toggleDrawer(false);"><i class="fas fa-book-open"></i> المكتبة الشاملة</button>
+        <button class="drawer-item" onclick="switchView('contact'); toggleDrawer(false);"><i class="fas fa-phone"></i> تواصل معنا</button>
+    </aside>
 
-        <section id="view-home" class="view active">
-            <div class="welcome-box">
-                <p>أهلاً وسهلاً بكم في منصة الخلفاء الراشدين لتلبي احتياجاتكم وتغطي جميع استفساراتكم إن شاء الله تعالى</p>
+    <main class="main-wrap">
+
+        <!-- الواجهة الرئيسية -->
+        <section id="view-home" class="view-section active">
+            <div class="hero-card">
+                <div class="hero-sub">أهلاً وسهلاً بكم</div>
+                <h2 class="hero-heading">مرحباً بكم في مسجد الخلفاء الراشدين</h2>
+                <p class="hero-welcome-text">
+                    أهلاً وسهلاً بكم في منصة الخلفاء الراشدين لتلبي احتياجاتكم وتغطي جميع استفساراتكم إن شاء الله تعالى
+                </p>
+                <button class="hero-cta-btn" onclick="document.getElementById('servicesBlock').scrollIntoView({behavior:'smooth'})">
+                    <i class="far fa-calendar-check"></i> استكشف خدمات المسجد <i class="fas fa-chevron-left"></i>
+                </button>
             </div>
 
-            <div class="player-shell" id="playerShell">
-                <div class="player-top-bar">
-                    <span class="player-caption" id="playerCaption">جاري جلب فيديوهات القناة تلقائياً...</span>
+            <!-- مواقيت الصلاة التقريبية لدمشق / سيدي مقداد -->
+            <div class="section-card">
+                <div class="card-head">
+                    <div class="card-title"><i class="fas fa-mosque"></i> مواقيت الصلاة</div>
+                    <a href="https://tv.masjidak.mow.gov.sy/v2/5659/" target="_blank" class="card-link">
+                        عرض جميع المواقيت <i class="fas fa-arrow-left"></i>
+                    </a>
                 </div>
 
-                <div id="mediaViewport" style="width:100%; height:100%;"></div>
+                <div class="prayer-grid" id="prayerGrid"></div>
 
-                <div class="side-controls">
-                    <button class="ctrl-circle" id="muteBtn" title="صوت / كتم" onclick="toggleMute()">
-                        <i class="fas fa-volume-xmark"></i>
-                    </button>
-                    <button class="ctrl-circle" title="ملء الشاشة" onclick="toggleFullscreen()">
-                        <i class="fas fa-up-right-and-down-left-from-center"></i>
-                    </button>
-                </div>
-
-                <button class="arrow-btn arrow-prev" title="السابق" onclick="prevVideo()">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-                <button class="arrow-btn arrow-next" title="التالي" onclick="nextVideo()">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-
-                <div class="live-tag" id="liveTag">
-                    <span class="live-dot"></span> LIVE
+                <div class="prayer-note">
+                    <span>مواقيت تقريبية حسب موقع المسجد (سيدي مقداد — دمشق)</span>
+                    <a href="https://tv.masjidak.mow.gov.sy/v2/5659/" target="_blank" style="color:var(--emerald-dark); font-weight:700;">
+                        توقيت الأذان والإقامة الدقيق (وزارة الأوقاف)
+                    </a>
                 </div>
             </div>
 
-            <div class="player-footer-bar">
-                <span class="sync-note" id="syncStatus">مزامنة تلقائية مع قناة المسجد على يوتيوب (UCNBWmYqPjql1Y4Qz1InJ7WA)</span>
-                <a id="channelLink" href="https://youtube.com/channel/UCNBWmYqPjql1Y4Qz1InJ7WA?si=zyYk0yTXcZ-8foRE" target="_blank" class="btn-gold">
-                    فتح قناة يوتيوب <i class="fas fa-arrow-up-left-from-square"></i>
+            <!-- أحدث الدروس والمحاضرات والبث المباشر من فيسبوك -->
+            <div class="section-card">
+                <div class="card-head">
+                    <div class="card-title"><i class="far fa-circle-play"></i> أحدث الدروس والمحاضرات</div>
+                    <a href="https://www.facebook.com/share/1FMZhgF5UL/" target="_blank" class="card-link">
+                        صفحة فيسبوك <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+
+                <div class="fb-stage-wrap">
+                    <div id="fb-root"></div>
+                    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/ar_AR/sdk.js#xfbml=1&version=v19.0"></script>
+                    <div class="fb-page"
+                         data-href="https://www.facebook.com/share/1FMZhgF5UL/"
+                         data-tabs="timeline"
+                         data-width="500"
+                         data-height="440"
+                         data-small-header="true"
+                         data-adapt-container-width="true"
+                         data-hide-cover="false"
+                         data-show-facepile="false">
+                        <blockquote cite="https://www.facebook.com/share/1FMZhgF5UL/" class="fb-xfbml-parse-ignore">
+                            <a href="https://www.facebook.com/share/1FMZhgF5UL/">مسجد الخلفاء الراشدين</a>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خدمات المسجد الأربعة -->
+            <div class="section-card" id="servicesBlock">
+                <div class="card-head">
+                    <div class="card-title"><i class="fas fa-grid-2"></i> خدمات المسجد</div>
+                </div>
+
+                <div class="services-grid">
+                    <button class="service-tile" onclick="switchView('prayer')">
+                        <span>مواقيت الصلاة</span>
+                        <i class="far fa-clock"></i>
+                    </button>
+
+                    <button class="service-tile" onclick="switchView('library')">
+                        <span>المكتبة الشاملة</span>
+                        <i class="fas fa-book-open"></i>
+                    </button>
+
+                    <button class="service-tile" onclick="switchView('contact')">
+                        <span>تواصل معنا</span>
+                        <i class="fas fa-headset"></i>
+                    </button>
+
+                    <a class="service-tile" href="https://maps.google.com/?q=مسجد+الخلفاء+الراشدين+سيدي+مقداد" target="_blank">
+                        <span>موقع المسجد</span>
+                        <i class="fas fa-location-dot"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم مواقيت الصلاة الكامل -->
+        <section id="view-prayer" class="view-section">
+            <div class="section-card">
+                <div class="card-head">
+                    <div class="card-title"><i class="far fa-clock"></i> مواقيت الصلاة المعتمدة</div>
+                </div>
+                <p style="color:var(--text-muted); margin-bottom:16px;">
+                    لمتابعة أوقات الأذان والإقامة المحدثة يومياً من شاشة المسجد الرسمية التابعة لوزارة الأوقاف:
+                </p>
+                <a href="https://tv.masjidak.mow.gov.sy/v2/5659/" target="_blank" class="hero-cta-btn" style="text-decoration:none;">
+                    <i class="fas fa-arrow-up-left-from-square"></i> فتح صفحة مواقيت الصلاة (منصة مسجدك)
                 </a>
             </div>
         </section>
 
-        <section id="view-prayer" class="view">
-            <div class="panel">
-                <h2>مواقيت الصلاة</h2>
-                <p>لمتابعة مواقيت الصلاة المعتمدة عبر صفحة المسجد على منصة وزارة الأوقاف، اضغط على الرابط التالي:</p>
-                <a href="https://tv.masjidak.mow.gov.sy/v2/5659/" target="_blank" class="btn-gold">
-                    <i class="far fa-clock"></i> الانتقال إلى مواقيت الصلاة (وزارة الأوقاف)
-                </a>
+        <!-- قسم المكتبة الشاملة -->
+        <section id="view-library" class="view-section">
+            <div class="section-card">
+                <div class="card-head">
+                    <div class="card-title"><i class="fas fa-book-open"></i> المكتبة الشاملة</div>
+                </div>
+
+                <div class="search-bar-wrap">
+                    <input id="bookSearchInput" type="search" class="search-box" placeholder="ابحث عن اسم كتاب، مؤلف، أو موضوع..." oninput="renderBooks()">
+                </div>
+
+                <div class="cat-pills">
+                    <button class="cat-pill active" onclick="setBookCat('الكل', this)">الكل</button>
+                    <button class="cat-pill" onclick="setBookCat('فقه حنفي', this)">الفقه الحنفي</button>
+                    <button class="cat-pill" onclick="setBookCat('حديث', this)">الحديث والآداب</button>
+                    <button class="cat-pill" onclick="setBookCat('قرآن', this)">القرآن والتفسير</button>
+                    <button class="cat-pill" onclick="setBookCat('عقيدة', this)">العقيدة</button>
+                    <button class="cat-pill" onclick="setBookCat('سيرة', this)">السيرة</button>
+                </div>
+
+                <div id="booksContainer" class="books-grid"></div>
+
+                <!-- بحث شامل في كتب المكتبة الشاملة الخارجية لأي كتاب إضافي -->
+                <div style="margin-top:20px; padding:16px; background:var(--tile-bg); border-radius:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <span style="font-size:0.9rem; font-weight:600; color:var(--emerald-dark);">
+                        تبحث عن كتاب آخر من الكتب الشرعية المعتمدة في سوريا؟
+                    </span>
+                    <button class="hero-cta-btn" style="padding:8px 16px; font-size:0.86rem;" onclick="searchExternalLibrary()">
+                        <i class="fas fa-magnifying-glass"></i> ابحث في المكتبة الشاملة
+                    </button>
+                </div>
             </div>
         </section>
 
-        <section id="view-library" class="view">
-            <div class="search-row">
-                <input id="bookSearch" type="search" class="search-input" placeholder="ابحث عن اسم كتاب، مؤلف، أو تصنيف..." oninput="renderBooks()">
-            </div>
-            <div id="booksList" class="books-list"></div>
-        </section>
+        <!-- قسم تواصل معنا -->
+        <section id="view-contact" class="view-section">
+            <div class="section-card">
+                <div class="card-head">
+                    <div class="card-title"><i class="fas fa-share-nodes"></i> صفحات مسجد الخلفاء الراشدين</div>
+                </div>
 
-        <section id="view-contact" class="view">
-            <div class="panel">
-                <h2>تواصل معنا</h2>
-                <p>الصفحات الرسمية الحالية لمسجد الخلفاء الراشدين:</p>
-                <div class="social-list">
-                    <a href="https://www.facebook.com/share/1FMZhgF5UL/" target="_blank" class="social-link-card">
-                        <i class="fab fa-facebook"></i>
+                <div class="services-grid">
+                    <a href="https://www.facebook.com/share/1FMZhgF5UL/" target="_blank" class="service-tile">
                         <span>صفحة فيسبوك</span>
+                        <i class="fab fa-facebook" style="color:#1877F2;"></i>
                     </a>
-                    <a href="https://www.instagram.com/al_khulafa_mosque?knvt=ZTB3dHI4Y2s1b2p0" target="_blank" class="social-link-card">
-                        <i class="fab fa-instagram"></i>
-                        <span>صفحة إنستغرام</span>
+                    <a href="https://www.instagram.com/al_khulafa_mosque?knvt=ZTB3dHI4Y2s1b2p0" target="_blank" class="service-tile">
+                        <span>حساب إنستغرام</span>
+                        <i class="fab fa-instagram" style="color:#C13584;"></i>
                     </a>
-                    <a href="https://youtube.com/channel/UCNBWmYqPjql1Y4Qz1InJ7WA?si=zyYk0yTXcZ-8foRE" target="_blank" class="social-link-card">
-                        <i class="fab fa-youtube"></i>
+                    <a href="https://youtube.com/channel/UCNBWmYqPjql1Y4Qz1InJ7WA?si=zyYk0yTXcZ-8foRE" target="_blank" class="service-tile">
                         <span>قناة يوتيوب</span>
+                        <i class="fab fa-youtube" style="color:#FF0000;"></i>
                     </a>
                 </div>
             </div>
@@ -567,230 +773,199 @@
 
     </main>
 
-    <script>
-        const YOUTUBE_CHANNEL_ID = "UCNBWmYqPjql1Y4Qz1InJ7WA";
-        const LOGO_URL = "https://lh3.googleusercontent.com/d/1ycwRkMZ7s_AbBvpfLoYnZRiqdgvvwak5";
+    <!-- الشريط السفلي الثابت -->
+    <nav class="bottom-nav" aria-label="التنقل السريع">
+        <button class="bottom-btn active" data-view="home" onclick="switchView('home')">
+            <i class="fas fa-house"></i>
+            <span>الرئيسية</span>
+        </button>
+        <button class="bottom-btn" data-view="library" onclick="switchView('library')">
+            <i class="fas fa-mosque"></i>
+            <span>المكتبة</span>
+        </button>
+        <button class="bottom-btn" data-view="prayer" onclick="switchView('prayer')">
+            <i class="fas fa-book-quran"></i>
+            <span>الصلاة</span>
+        </button>
+        <button class="bottom-btn" data-view="contact" onclick="switchView('contact')">
+            <i class="fas fa-phone"></i>
+            <span>التواصل</span>
+        </button>
+    </nav>
 
+    <script>
+        setTimeout(() => {
+            document.getElementById('introGate').classList.add('hidden');
+        }, 1400);
+
+        function toggleDrawer(open) {
+            document.getElementById('drawerOverlay').classList.toggle('open', open);
+            document.getElementById('drawerPanel').classList.toggle('open', open);
+        }
+
+        function switchView(viewName) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('view-' + viewName).classList.add('active');
+
+            document.querySelectorAll('.bottom-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.view === viewName);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // حساب مواقيت الصلاة التقريبية لدمشق / سيدي مقداد (33.48°N, 36.31°E)
+        function calculateDamascusPrayers() {
+            const now = new Date();
+            const start = new Date(now.getFullYear(), 0, 0);
+            const dayOfYear = Math.floor((now - start) / 86400000);
+            const lat = 33.48 * Math.PI / 180;
+            const lng = 36.31;
+            const tz = 3; // توقيت دمشق UTC+3
+
+            const decl = 23.44 * Math.PI / 180 * Math.sin((2 * Math.PI / 365) * (dayOfYear - 81));
+            const B = (2 * Math.PI / 365) * (dayOfYear - 81);
+            const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+            const solarNoon = 12 + tz - (lng / 15) - (eot / 60);
+
+            function hourAngle(angleDeg) {
+                const rad = angleDeg * Math.PI / 180;
+                const cosH = (Math.sin(rad) - Math.sin(lat) * Math.sin(decl)) / (Math.cos(lat) * Math.cos(decl));
+                const clamped = Math.max(-1, Math.min(1, cosH));
+                return (Math.acos(clamped) * 180 / Math.PI) / 15;
+            }
+
+            const fajrH = solarNoon - hourAngle(-18);
+            const dhuhrH = solarNoon + 0.03;
+            const asrShadow = 1 + Math.tan(Math.abs(lat - decl));
+            const asrAngle = Math.atan(1 / asrShadow) * 180 / Math.PI;
+            const asrH = solarNoon + hourAngle(asrAngle);
+            const maghribH = solarNoon + hourAngle(-0.833);
+            const ishaH = solarNoon + hourAngle(-17.5);
+
+            function fmt(h) {
+                const totalMin = Math.round(h * 60);
+                const hh = String(Math.floor(totalMin / 60) % 24).padStart(2, '0');
+                const mm = String(totalMin % 60).padStart(2, '0');
+                return { text: `${hh}:${mm}`, mins: totalMin };
+            }
+
+            return [
+                { name: "الفجر", icon: "fa-cloud-sun", ...fmt(fajrH) },
+                { name: "الظهر", icon: "fa-sun", ...fmt(dhuhrH) },
+                { name: "العصر", icon: "fa-cloud-sun", ...fmt(asrH) },
+                { name: "المغرب", icon: "fa-sun", ...fmt(maghribH) },
+                { name: "العشاء", icon: "fa-moon", ...fmt(ishaH) }
+            ];
+        }
+
+        function renderPrayers() {
+            const list = calculateDamascusPrayers();
+            const now = new Date();
+            const nowMins = now.getHours() * 60 + now.getMinutes();
+            let nextIndex = list.findIndex(p => p.mins > nowMins);
+            if (nextIndex === -1) nextIndex = 0;
+
+            const grid = document.getElementById('prayerGrid');
+            grid.innerHTML = list.map((p, idx) => `
+                <div class="prayer-tile ${idx === nextIndex ? 'next-prayer' : ''}">
+                    <i class="fas ${p.icon}"></i>
+                    <div class="prayer-name">${p.name}</div>
+                    <div class="prayer-time">${p.text}</div>
+                </div>
+            `).join('');
+        }
+
+        renderPrayers();
+
+        // المكتبة الشاملة (كتب معتمدة في سوريا + روابط تحميل ومطالعة شغالة مباشرة)
         const MOSQUE_BOOKS = [
-            {
-                title: "رياض الصالحين",
-                author: "الإمام يحيى بن شرف النووي",
-                category: "حديث",
-                source: "المكتبة الشاملة",
-                summary: "مجموعة مختارة من الأحاديث الصحيحة في الآداب والرقائق والأخلاق والسير.",
-                pdfUrl: "books/riyad_alsalihin.pdf"
-            },
             {
                 title: "مراقي الفلاح شرح نور الإيضاح",
                 author: "الإمام حسن بن عمار الشرنبلالي",
                 category: "فقه حنفي",
                 source: "المكتبة الشاملة",
-                summary: "الكتاب كامل في فقه العبادات على المذهب الحنفي بأسلوب ميسّر ومحقق.",
-                pdfUrl: "books/maraqi_alfalah.pdf"
-            },
-            {
-                title: "التبيان في آداب حملة القرآن",
-                author: "الإمام يحيى بن شرف النووي",
-                category: "قرآن",
-                source: "المكتبة الشاملة",
-                summary: "بيان آداب تلاوة القرآن وحفظه وما ينبغي أن يكون عليه القارئ والمقرئ.",
-                pdfUrl: "books/altibyan.pdf"
-            },
-            {
-                title: "الأربعون النووية",
-                author: "الإمام يحيى بن شرف النووي",
-                category: "حديث",
-                source: "المكتبة الشاملة",
-                summary: "أربعون حديثاً نبوياً تمثل أصولاً جامعة في العقيدة والعبادات والمعاملات.",
-                pdfUrl: "books/arbaoun_nawawiya.pdf"
-            },
-            {
-                title: "الرحيق المختوم",
-                author: "الشيخ صفي الرحمن المباركفوري",
-                category: "سيرة",
-                source: "المكتبة الشاملة",
-                summary: "كتاب جامع في السيرة النبوية يعرض أحداثها بتسلسل واضح وموثق.",
-                pdfUrl: "books/alrahiq_almakhtum.pdf"
-            },
-            {
-                title: "العقيدة الطحاوية",
-                author: "الإمام أبو جعفر الطحاوي",
-                category: "عقيدة",
-                source: "المكتبة الشاملة",
-                summary: "متن مختصر في بيان عقيدة أهل السنة والجماعة على مذهب الحنفية.",
-                pdfUrl: "books/aqidah_tahawiyya.pdf"
+                summary: "الكتاب المعتمد في تدريس فقه العبادات على المذهب الحنفي في مساجد ومعاهد الشام.",
+                pdfUrl: "https://shamela.ws/book/12122"
             },
             {
                 title: "الاختيار لتعليل المختار",
                 author: "الإمام عبد الله بن محمود الموصلي",
                 category: "فقه حنفي",
                 source: "المكتبة الشاملة",
-                summary: "كتاب فقهي حنفي يذكر الأحكام مع عللها وأدلتها بأسلوب علمي دقيق.",
-                pdfUrl: "books/alikhtiyar.pdf"
+                summary: "مرجع جامع في الفقه الحنفي يجمع المسائل الفقهية مع أدلتها وتعليلاتها.",
+                pdfUrl: "https://shamela.ws/book/21742"
             },
             {
-                title: "الأذكار النووية",
+                title: "رياض الصالحين",
                 author: "الإمام يحيى بن شرف النووي",
-                category: "أذكار",
+                category: "حديث",
                 source: "المكتبة الشاملة",
-                summary: "جامع للأذكار والأدعية المأثورة في مختلف الأوقات والأحوال اليومية.",
-                pdfUrl: "books/alazkar.pdf"
+                summary: "جامع للأحاديث الصحيحة في الآداب والرقائق والأخلاق والسير.",
+                pdfUrl: "https://shamela.ws/book/2348"
+            },
+            {
+                title: "الأربعون النووية",
+                author: "الإمام يحيى بن شرف النووي",
+                category: "حديث",
+                source: "المكتبة الشاملة",
+                summary: "متن جامع لاثنين وأربعين حديثاً تمثل جوامع الكلم وأصول الشريعة.",
+                pdfUrl: "https://shamela.ws/book/1711"
+            },
+            {
+                title: "التبيان في آداب حملة القرآن",
+                author: "الإمام يحيى بن شرف النووي",
+                category: "قرآن",
+                source: "المكتبة الشاملة",
+                summary: "منهج متكامل لطلاب حلقات التحفيظ في آداب تلاوة القرآن وحفظه.",
+                pdfUrl: "https://shamela.ws/book/7239"
+            },
+            {
+                title: "تفسير الجلالين",
+                author: "جلال الدين المحلي وجلال الدين السيوطي",
+                category: "قرآن",
+                source: "المكتبة الشاملة",
+                summary: "تفسير موجز ميسّر لكتاب الله الكريم يُدرّس في الحلقات العلمية.",
+                pdfUrl: "https://shamela.ws/book/7681"
+            },
+            {
+                title: "العقيدة الطحاوية",
+                author: "الإمام أبو جعفر الطحاوي",
+                category: "عقيدة",
+                source: "المكتبة الشاملة",
+                summary: "بيان عقيدة أهل السنة والجماعة على مذهب فقهاء الملة أبي حنيفة وصاحبيه.",
+                pdfUrl: "https://shamela.ws/book/6661"
+            },
+            {
+                title: "الرحيق المختوم",
+                author: "الشيخ صفي الرحمن المباركفوري",
+                category: "سيرة",
+                source: "المكتبة الشاملة",
+                summary: "دراسة موثقة وشاملة لسيرة النبي صلى الله عليه وسلم.",
+                pdfUrl: "https://shamela.ws/book/9994"
             }
         ];
 
-        setTimeout(() => {
-            document.getElementById('introGate').classList.add('hidden');
-        }, 1600);
+        let selectedCat = 'الكل';
 
-        function openTab(tabName) {
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.tab === tabName);
-            });
-            document.querySelectorAll('.view').forEach(view => {
-                view.classList.remove('active');
-            });
-            document.getElementById('view-' + tabName).classList.add('active');
+        function setBookCat(cat, btn) {
+            selectedCat = cat;
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            renderBooks();
         }
-
-        let videosQueue = [];
-        let currentIdx = 0;
-        let isMuted = true;
-
-        function buildEmbedUrl(videoId) {
-            return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=${isMuted ? 1 : 0}&rel=0&playsinline=1`;
-        }
-
-        function renderCurrentVideo() {
-            const viewport = document.getElementById('mediaViewport');
-            const caption = document.getElementById('playerCaption');
-            const liveTag = document.getElementById('liveTag');
-            const channelLink = document.getElementById('channelLink');
-
-            if (!videosQueue.length) {
-                liveTag.classList.remove('active');
-                caption.textContent = "قناة مسجد الخلفاء الراشدين";
-                viewport.innerHTML = `
-                    <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; background: radial-gradient(circle, #1c3b2b 0%, #0d1c14 100%); text-align:center;">
-                        <img src="${LOGO_URL}" style="max-height:200px; border-radius:12px; background:#fff; padding:8px;" alt="شعار المسجد">
-                        <div style="color:#e3c27d; font-size:0.95rem;">يتم عرض مقاطع القناة تلقائياً عند توفر فيديوهات منشورة عليها</div>
-                    </div>
-                `;
-                return;
-            }
-
-            const item = videosQueue[currentIdx];
-            caption.textContent = item.title;
-            liveTag.classList.toggle('active', Boolean(item.isLive));
-            channelLink.href = item.url;
-            viewport.innerHTML = `<iframe class="player-iframe" src="${buildEmbedUrl(item.videoId)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
-        }
-
-        async function syncYouTubeChannelAutomatically() {
-            const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
-            const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`;
-            const syncNote = document.getElementById('syncStatus');
-
-            try {
-                const res = await fetch(proxyUrl);
-                if (!res.ok) throw new Error('Feed fetch failed');
-                const xmlText = await res.text();
-                const parser = new DOMParser();
-                const xml = parser.parseFromString(xmlText, 'text/xml');
-                const entries = Array.from(xml.querySelectorAll('entry'));
-
-                const parsed = entries.map(entry => {
-                    const title = entry.querySelector('title')?.textContent?.trim() || 'مقطع من قناة المسجد';
-                    const videoId = entry.querySelector('yt\\:videoId, videoId')?.textContent?.trim();
-                    const link = entry.querySelector('link')?.getAttribute('href') || `https://www.youtube.com/channel/${YOUTUBE_CHANNEL_ID}`;
-                    const lowerTitle = title.toLowerCase();
-                    const isLive = lowerTitle.includes('بث مباشر') || lowerTitle.includes('live');
-                    return { videoId, title, url: link, isLive };
-                }).filter(v => Boolean(v.videoId));
-
-                if (parsed.length > 0) {
-                    // إذا كان هناك بث مباشر، يظهر أولاً تلقائياً
-                    parsed.sort((a, b) => (b.isLive ? 1 : 0) - (a.isLive ? 1 : 0));
-                    videosQueue = parsed;
-                    currentIdx = 0;
-                    syncNote.textContent = `تم جلب ${parsed.length} فيديو تلقائياً من قناة المسجد`;
-                    renderCurrentVideo();
-                    return;
-                }
-            } catch (e) {
-                // في حال تعذر جلب التغذية مباشرة
-            }
-
-            syncNote.textContent = "قناة مسجد الخلفاء الراشدين — التحديث تلقائي عند نشر الفيديوهات";
-            renderCurrentVideo();
-        }
-
-        function nextVideo() {
-            if (!videosQueue.length) return;
-            currentIdx = (currentIdx + 1) % videosQueue.length;
-            renderCurrentVideo();
-        }
-
-        function prevVideo() {
-            if (!videosQueue.length) return;
-            currentIdx = (currentIdx - 1 + videosQueue.length) % videosQueue.length;
-            renderCurrentVideo();
-        }
-
-        function toggleMute() {
-            isMuted = !isMuted;
-            const icon = document.querySelector('#muteBtn i');
-            icon.className = isMuted ? 'fas fa-volume-xmark' : 'fas fa-volume-high';
-            if (videosQueue.length) {
-                renderCurrentVideo();
-            }
-        }
-
-        function toggleFullscreen() {
-            const shell = document.getElementById('playerShell');
-            if (!document.fullscreenElement) {
-                shell.requestFullscreen?.().catch(() => {});
-            } else {
-                document.exitFullscreen?.().catch(() => {});
-            }
-        }
-
-        renderCurrentVideo();
-        syncYouTubeChannelAutomatically();
-        // إعادة فحص القناة تلقائياً كل 5 دقائق أثناء فتح الموقع
-        setInterval(syncYouTubeChannelAutomatically, 5 * 60 * 1000);
 
         function renderBooks() {
-            const query = (document.getElementById('bookSearch').value || '').trim().toLowerCase();
-            const container = document.getElementById('booksList');
+            const q = (document.getElementById('bookSearchInput').value || '').trim().toLowerCase();
+            const container = document.getElementById('booksContainer');
 
-            const matches = MOSQUE_BOOKS.filter(b =>
-                b.title.toLowerCase().includes(query) ||
-                b.author.toLowerCase().includes(query) ||
-                b.category.toLowerCase().includes(query) ||
-                b.summary.toLowerCase().includes(query)
-            );
+            const filtered = MOSQUE_BOOKS.filter(book => {
+                const matchCat = selectedCat === 'الكل' || book.category === selectedCat;
+                const matchText = !q ||
+                    book.title.toLowerCase().includes(q) ||
+                    book.author.toLowerCase().includes(q) ||
+                    book.summary.toLowerCase().includes(q);
+                return matchCat && matchText;
+            });
 
-            if (matches.length === 0) {
-                container.innerHTML = '<p style="color:var(--muted);">لا توجد نتائج مطابقة للبحث.</p>';
-                return;
-            }
-
-            container.innerHTML = matches.map(book => `
-                <article class="book-item">
-                    <div>
-                        <h3>${book.title}</h3>
-                        <div class="book-meta">${book.author} — ${book.category}</div>
-                        <p class="book-summary">${book.summary}</p>
-                        <div class="book-source">الموقع المأخوذ منه: ${book.source}</div>
-                    </div>
-                    <a href="${book.pdfUrl}" target="_blank" class="pdf-btn">
-                        <i class="fas fa-file-pdf"></i> تنزيل الكتاب PDF
-                    </a>
-                </article>
-            `).join('');
-        }
-
-        renderBooks();
-    </script>
-</body>
-</html>
+            if (filtered.length === 0) {
+                container.innerHTML = `<p style="color:var(--text-muted);">لا يوجد كتاب مطابق في القائمة المختصرة — يمكنك الضغط على زر البحث
